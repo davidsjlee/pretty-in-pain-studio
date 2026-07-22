@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./ArcadeButton.module.css";
 
 type ArcadeButtonProps = {
   label: string;
@@ -20,17 +21,13 @@ export function ArcadeButton({
       href={href}
       aria-label={label}
       aria-current={isActive ? "page" : undefined}
-      className={`group block transition-transform hover:scale-105 active:scale-95 ${className} ${
-        isActive ? "ring-2 ring-arcade-accent ring-offset-2 ring-offset-[#252525] rounded-full" : ""
-      }`}
+      className={`${styles.button} ${isActive ? styles.buttonActive : ""} ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={asset}
         alt=""
-        className={`h-full w-full object-contain drop-shadow-md group-hover:brightness-110 ${
-          isActive ? "brightness-125" : ""
-        }`}
+        className={`${styles.image} ${isActive ? styles.imageActive : ""}`}
       />
     </Link>
   );

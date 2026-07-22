@@ -1,0 +1,35 @@
+.button {
+  display: block;
+  transition: transform 150ms ease;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.buttonActive {
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 2px var(--arcade-accent),
+    0 0 0 4px var(--arcade-deck);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2));
+  transition: filter 150ms ease;
+}
+
+.button:hover .image {
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2)) brightness(1.1);
+}
+
+.imageActive {
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2)) brightness(1.25);
+}
