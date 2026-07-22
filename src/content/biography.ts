@@ -1,7 +1,7 @@
 import type { ScreenContent } from "@/lib/arcade/types";
 
 export const biography: ScreenContent = {
-  title: "Biography",
+  title: "Biagraphy",
   sections: [
     {
       heading: "About",
