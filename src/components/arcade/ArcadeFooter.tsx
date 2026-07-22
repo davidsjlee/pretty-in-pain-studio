@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { arcadeButtons } from "@/lib/arcade/buttons";
 import { ArcadeButton } from "./ArcadeButton";
+import styles from "./ArcadeFooter.module.css";
 
 export function ArcadeFooter() {
   const pathname = usePathname();
@@ -17,40 +18,40 @@ export function ArcadeFooter() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <footer className="mt-4 rounded-xl border border-arcade-bezel bg-[#252525] px-6 py-5 shadow-lg">
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <div className="flex justify-start">
+    <footer className={styles.footer}>
+      <div className={styles.grid}>
+        <div className={styles.left}>
           {dpad && (
             <ArcadeButton
               label={dpad.label}
               href={dpad.href}
               asset={dpad.asset}
-              className="h-16 w-16 opacity-60"
+              className={styles.dpad}
               isActive={isActive(dpad.href)}
             />
           )}
         </div>
 
-        <div className="flex justify-center">
+        <div className={styles.center}>
           {start && (
             <ArcadeButton
               label={start.label}
               href={start.href}
               asset={start.asset}
-              className="h-10 w-20"
+              className={styles.start}
               isActive={isActive(start.href)}
             />
           )}
         </div>
 
-        <div className="flex justify-end gap-2">
+        <div className={styles.right}>
           {actionButtons.map((button) => (
             <ArcadeButton
               key={button.id}
               label={button.label}
               href={button.href}
               asset={button.asset}
-              className="h-12 w-12"
+              className={styles.action}
               isActive={isActive(button.href)}
             />
           ))}

@@ -6,11 +6,14 @@
 
   --arcade-bg: #1a1a2e;
   --arcade-bezel: #2d2d2d;
+  --arcade-deck: #252525;
   --arcade-screen-bg: #0f0f0f;
   --arcade-screen-text: #7cfc00;
   --arcade-screen-text-dim: #5a9e3a;
   --arcade-accent: #7cfc00;
   --arcade-accent-dim: #4a8c2a;
+  --arcade-bezel-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  --arcade-deck-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
 }
 
 @theme inline {
@@ -18,6 +21,7 @@
   --color-foreground: var(--foreground);
   --color-arcade-bg: var(--arcade-bg);
   --color-arcade-bezel: var(--arcade-bezel);
+  --color-arcade-deck: var(--arcade-deck);
   --color-arcade-screen-bg: var(--arcade-screen-bg);
   --color-arcade-screen-text: var(--arcade-screen-text);
   --color-arcade-screen-text-dim: var(--arcade-screen-text-dim);

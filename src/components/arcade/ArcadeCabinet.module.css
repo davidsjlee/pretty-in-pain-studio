@@ -1,0 +1,17 @@
+.shell {
+  display: flex;
+  min-height: 100%;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--arcade-bg);
+  padding: 1rem;
+}
+
+.frame {
+  display: flex;
+  width: 100%;
+  max-width: 48rem;
+  flex-direction: column;
+}

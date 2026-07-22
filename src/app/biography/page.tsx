@@ -1,10 +1,22 @@
-import { ScreenPanel } from "@/components/screen/ScreenPanel";
 import { biography } from "@/content/biography";
+import styles from "./biography.module.css";
 
 export const metadata = {
   title: "Biography | Pretty in Pain Studio",
 };
 
 export default function BiographyPage() {
-  return <ScreenPanel content={biography} />;
+  return (
+    <div className={styles.page}>
+      <h1 className={styles.title}>{biography.title}</h1>
+      <div className={styles.sections}>
+        {biography.sections.map((section) => (
+          <section key={section.heading}>
+            <h2 className={styles.sectionHeading}>{section.heading}</h2>
+            <p className={styles.sectionBody}>{section.body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
 }

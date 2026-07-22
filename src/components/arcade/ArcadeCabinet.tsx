@@ -1,5 +1,6 @@
 import { ArcadeFooter } from "./ArcadeFooter";
 import { ArcadeScreen } from "./ArcadeScreen";
+import styles from "./ArcadeCabinet.module.css";
 
 type ArcadeCabinetProps = {
   children: React.ReactNode;
@@ -7,8 +8,8 @@ type ArcadeCabinetProps = {
 
 export function ArcadeCabinet({ children }: ArcadeCabinetProps) {
   return (
-    <div className="flex min-h-full flex-1 flex-col items-center justify-center bg-arcade-bg p-4">
-      <div className="flex w-full max-w-3xl flex-col">
+    <div className={styles.shell}>
+      <div className={styles.frame}>
         <ArcadeScreen>{children}</ArcadeScreen>
         <ArcadeFooter />
       </div>
