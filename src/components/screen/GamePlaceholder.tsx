@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function GamePlaceholder() {
   return (
-    <div className="relative h-full w-full">
+    <div className="absolute inset-0">
       <Image
         src="/arcade/game/placeholder.svg"
         alt="Game title screen"

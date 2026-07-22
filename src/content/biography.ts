@@ -1,4 +1,4 @@
-import type { ScreenContent } from "@/src/lib/arcade/types";
+import type { ScreenContent } from "@/lib/arcade/types";
 
 export const biography: ScreenContent = {
   title: "Biography",

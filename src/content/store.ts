@@ -1,4 +1,4 @@
-import type { StoreItem } from "@/src/lib/arcade/types";
+import type { StoreItem } from "@/lib/arcade/types";
 
 export const store = {
   title: "Store",

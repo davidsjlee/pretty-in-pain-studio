@@ -1,5 +1,9 @@
-import { schedule } from "@/src/content/schedule";
-import { SchedulePanel } from "@/src/components/screen/StoreSchedulePanels";
+import { SchedulePanel } from "@/components/screen/SchedulePanel";
+import { schedule } from "@/content/schedule";
+
+export const metadata = {
+  title: "Schedule | Pretty in Pain Studio",
+};
 
 export default function SchedulePage() {
   return (

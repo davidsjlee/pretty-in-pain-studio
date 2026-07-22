@@ -1,4 +1,4 @@
-import type { ScheduleEntry } from "@/src/lib/arcade/types";
+import type { ScheduleEntry } from "@/lib/arcade/types";
 
 export const schedule = {
   title: "Schedule",

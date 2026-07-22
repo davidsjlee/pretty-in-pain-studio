@@ -16,6 +16,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-arcade-bg: var(--arcade-bg);
+  --color-arcade-bezel: var(--arcade-bezel);
+  --color-arcade-screen-bg: var(--arcade-screen-bg);
+  --color-arcade-screen-text: var(--arcade-screen-text);
+  --color-arcade-screen-text-dim: var(--arcade-screen-text-dim);
+  --color-arcade-accent: var(--arcade-accent);
+  --color-arcade-accent-dim: var(--arcade-accent-dim);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
