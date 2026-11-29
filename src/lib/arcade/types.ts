@@ -3,7 +3,8 @@ export type ArcadeButtonConfig = {
   label: string;
   href: string;
   asset: string;
-  gridArea: string;
+  color: string;
+  shade: string;
 };
 
 export type ScreenSection = {

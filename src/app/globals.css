@@ -6,14 +6,41 @@
 
   --arcade-bg: #1a1a2e;
   --arcade-bezel: #2d2d2d;
-  --arcade-deck: #252525;
   --arcade-screen-bg: #0f0f0f;
   --arcade-screen-text: #7cfc00;
   --arcade-screen-text-dim: #5a9e3a;
   --arcade-accent: #7cfc00;
   --arcade-accent-dim: #4a8c2a;
-  --arcade-bezel-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
-  --arcade-deck-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+
+  --arcade-chrome: #ffb2e6;
+  --arcade-chrome-light: #ffd4f0;
+  --arcade-chrome-dark: #d889ad;
+  --arcade-chrome-bevel-top: #e892b8;
+  --arcade-bevel-x: clamp(2.5rem, 15vw, 5.5rem);
+  --arcade-bevel-y: clamp(2rem, 11vh, 5rem);
+  --arcade-control-gap: 2.5rem;
+  --arcade-button-gap: 0.5rem;
+  --arcade-button-size: 4.25rem;
+  --arcade-joystick-size: 5.5rem;
+  --arcade-control-label-size: 0.5625rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --arcade-button-size: 5rem;
+    --arcade-joystick-size: 6.5rem;
+    --arcade-control-label-size: 0.625rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --arcade-bevel-x: clamp(2.25rem, 6vw, 3.75rem);
+    --arcade-bevel-y: clamp(1.875rem, 4.5vw, 3rem);
+    --arcade-button-size: 5.25rem;
+    --arcade-joystick-size: 7rem;
+    --arcade-control-label-size: 0.625rem;
+  }
 }
 
 @theme inline {
@@ -21,7 +48,6 @@
   --color-foreground: var(--foreground);
   --color-arcade-bg: var(--arcade-bg);
   --color-arcade-bezel: var(--arcade-bezel);
-  --color-arcade-deck: var(--arcade-deck);
   --color-arcade-screen-bg: var(--arcade-screen-bg);
   --color-arcade-screen-text: var(--arcade-screen-text);
   --color-arcade-screen-text-dim: var(--arcade-screen-text-dim);
@@ -29,6 +55,12 @@
   --color-arcade-accent-dim: var(--arcade-accent-dim);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
