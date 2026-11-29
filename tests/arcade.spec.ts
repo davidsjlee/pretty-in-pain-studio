@@ -35,7 +35,7 @@ test.describe("Arcade site", () => {
     ).toBeVisible();
   });
 
-  test("start button returns home", async ({ page }) => {
+  test("home button returns home", async ({ page }) => {
     await page.goto("/biography");
     await page.getByRole("link", { name: "Home" }).click();
     await expect(page).toHaveURL("/");

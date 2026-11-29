@@ -1,17 +1,22 @@
 .shell {
   display: flex;
-  min-height: 100%;
   flex: 1;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--arcade-bg);
-  padding: 1rem;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100%;
 }
 
 .frame {
+  position: relative;
   display: flex;
-  width: 100%;
-  max-width: 48rem;
+  flex: 1;
   flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--arcade-bevel-y) var(--arcade-bevel-x);
+  border-color: var(--arcade-chrome-bevel-top) var(--arcade-chrome);
+  background: var(--arcade-chrome);
 }
