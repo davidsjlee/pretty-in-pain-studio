@@ -7,7 +7,7 @@ type ArcadeScreenProps = {
 export function ArcadeScreen({ children }: ArcadeScreenProps) {
   return (
     <div className={styles.viewport}>
-      {children}
+      <div className={styles.content}>{children}</div>
       <div className={styles.scanlines} />
     </div>
   );

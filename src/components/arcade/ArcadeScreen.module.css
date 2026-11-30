@@ -1,5 +1,6 @@
 .viewport {
   position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -9,6 +10,11 @@
     inset 0 3px 6px rgba(0, 0, 0, 0.45),
     inset 3px 0 6px rgba(0, 0, 0, 0.2),
     inset -3px 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.content {
+  height: 100%;
+  min-height: 0;
 }
 
 .scanlines {

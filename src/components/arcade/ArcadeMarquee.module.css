@@ -1,0 +1,29 @@
+.marquee {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--arcade-marquee-height);
+  padding-inline: clamp(2.6rem, 12vw, 5.5rem);
+  border: 3px solid var(--arcade-chrome);
+  background-color: var(--arcade-marquee);
+  overflow: hidden;
+}
+
+.title {
+  margin: 0;
+  max-width: 11em;
+  color: var(--arcade-marquee-ink);
+  font-size: clamp(1.65rem, 4.6vh, 4.25rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0.06em 0.06em 0 #7a2344;
+}

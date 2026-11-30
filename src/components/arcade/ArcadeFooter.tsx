@@ -2,9 +2,17 @@
 
 import { usePathname } from "next/navigation";
 import { arcadeButtons } from "@/lib/arcade/buttons";
+import type { ArcadeButtonSlot } from "@/lib/arcade/types";
 import { ArcadeButton } from "./ArcadeButton";
 import { ArcadeJoystick } from "./ArcadeJoystick";
 import styles from "./ArcadeFooter.module.css";
+
+const slotClass: Record<ArcadeButtonSlot, string> = {
+  north: styles.north,
+  west: styles.west,
+  east: styles.east,
+  south: styles.south,
+};
 
 export function ArcadeFooter() {
   const pathname = usePathname();
@@ -15,8 +23,6 @@ export function ArcadeFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.shelf}>
-        <ArcadeJoystick tone="pink" label="Left joystick" />
-
         <div className={styles.buttons}>
           {arcadeButtons.map((button) => (
             <ArcadeButton
@@ -25,12 +31,13 @@ export function ArcadeFooter() {
               href={button.href}
               color={button.color}
               shade={button.shade}
+              className={slotClass[button.slot]}
               isActive={isActive(button.href)}
             />
           ))}
         </div>
 
-        <ArcadeJoystick tone="purple" label="Right joystick" />
+        <ArcadeJoystick tone="purple" label="Joystick" />
       </div>
     </footer>
   );

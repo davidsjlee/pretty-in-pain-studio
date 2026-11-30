@@ -1,8 +1,9 @@
 import { store } from "@/content/store";
+import { siteTitle } from "@/lib/arcade/site";
 import styles from "./store.module.css";
 
 export const metadata = {
-  title: "Store | Pretty in Pain Studio",
+  title: `Store | ${siteTitle}`,
 };
 
 export default function StorePage() {
