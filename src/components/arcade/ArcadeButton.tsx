@@ -24,6 +24,7 @@ export function ArcadeButton({
   return (
     <Link
       href={href}
+      draggable={false}
       aria-label={label}
       aria-current={isActive ? "page" : undefined}
       className={`${styles.button} ${className}`}
