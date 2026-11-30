@@ -12,31 +12,44 @@
   --arcade-accent: #7cfc00;
   --arcade-accent-dim: #4a8c2a;
 
-  --arcade-chrome: #ffb2e6;
-  --arcade-chrome-light: #ffd4f0;
-  --arcade-chrome-dark: #d889ad;
-  --arcade-chrome-bevel-top: #e892b8;
-  --arcade-bevel-x: clamp(0.5rem, 4.5vw, 3.75rem);
+  --arcade-chrome-footer: #ffd4f2;
+  --arcade-chrome: #f09cc8;
+  --arcade-chrome-light: #ffd4f2;
+  --arcade-chrome-dark: #b85a86;
+  --arcade-chrome-bevel-top: #c4568c;
+  --arcade-marquee: #cb416b;
+  --arcade-marquee-ink: #f098b2;
+  --arcade-marquee-height: calc(var(--arcade-bevel-bottom) * 1.45);
+  --arcade-bevel-x: clamp(1.15rem, 8vw, 7.25rem);
   --arcade-bevel-y: clamp(0.5rem, 3.5vw, 3rem);
-  --arcade-control-gap: 0.5rem;
-  --arcade-button-gap: 0.375rem;
-  --arcade-button-size: 2.75rem;
-  --arcade-joystick-size: 3.575rem;
+  --arcade-bevel-top: clamp(0.35rem, 1.2vw, 0.85rem);
+  --arcade-bevel-bottom: clamp(4rem, 16vh, 9rem);
+  --arcade-control-gap: 0.4rem;
+  --arcade-button-gap: 0.3rem;
+  --arcade-button-size: clamp(4rem, 17.2vw, 4.35rem);
+  --arcade-joystick-size: clamp(5.35rem, 22.9vw, 5.8rem);
+  --arcade-joystick-lift: calc(
+    (var(--arcade-joystick-size) * 1.45 - var(--arcade-button-size) * 0.6) / 2
+  );
   --arcade-control-label-size: 0.5625rem;
 }
 
 @media (min-width: 768px) {
   :root {
+    --arcade-bevel-bottom: clamp(5rem, 18vh, 11rem);
     --arcade-control-gap: 1.25rem;
     --arcade-button-gap: 0.4rem;
-    --arcade-button-size: 3.5rem;
-    --arcade-joystick-size: 4.5rem;
+    --arcade-button-size: 5.25rem;
+    --arcade-joystick-size: 7rem;
     --arcade-control-label-size: 0.625rem;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
+    --arcade-bevel-x: 5.12rem;
+    --arcade-bevel-y: 2.24rem;
+    --arcade-bevel-top: 0.768rem;
     --arcade-control-gap: 2.5rem;
     --arcade-button-gap: 0.5rem;
     --arcade-button-size: 5.25rem;

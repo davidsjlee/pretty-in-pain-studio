@@ -1,8 +1,9 @@
 import { schedule } from "@/content/schedule";
+import { siteTitle } from "@/lib/arcade/site";
 import styles from "./schedule.module.css";
 
 export const metadata = {
-  title: "Schedule | Pretty in Pain Studio",
+  title: `Schedule | ${siteTitle}`,
 };
 
 export default function SchedulePage() {

@@ -6,8 +6,10 @@
   width: var(--arcade-joystick-size);
   height: calc(var(--arcade-joystick-size) * 1.45);
   margin: 0;
-  margin-bottom: calc(var(--arcade-bevel-y) / 2);
   padding: 0;
+  position: relative;
+  z-index: 1;
+  transform: translateY(calc(-1 * var(--arcade-joystick-lift)));
   border: 0;
   background: transparent;
   cursor: pointer;

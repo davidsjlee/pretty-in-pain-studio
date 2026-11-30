@@ -1,0 +1,70 @@
+.wall {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--arcade-chrome);
+}
+
+.left {
+  background: linear-gradient(
+    to right,
+    var(--arcade-chrome-dark),
+    var(--arcade-chrome) 55%,
+    var(--arcade-chrome-light)
+  );
+  clip-path: polygon(
+    calc(100% - var(--arcade-wall-top)) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.right {
+  background: linear-gradient(
+    to left,
+    var(--arcade-chrome-dark),
+    var(--arcade-chrome) 55%,
+    var(--arcade-chrome-light)
+  );
+  clip-path: polygon(
+    0 0,
+    var(--arcade-wall-top) 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.plane {
+  position: absolute;
+  inset: 0;
+  transform: perspective(var(--arcade-perspective))
+    rotateX(var(--arcade-wall-pitch)) rotateY(var(--arcade-wall-yaw));
+  transform-origin: right center;
+}
+
+.right .plane {
+  transform: perspective(var(--arcade-perspective))
+    rotateX(var(--arcade-wall-pitch)) rotateY(calc(-1 * var(--arcade-wall-yaw)));
+  transform-origin: left center;
+}
+
+.sticker {
+  position: absolute;
+  display: block;
+  width: var(--sticker-width);
+  height: auto;
+  top: var(--sticker-y);
+  transform: rotate(var(--sticker-rotate));
+  pointer-events: none;
+  user-select: none;
+}
+
+.left .sticker {
+  left: var(--sticker-x);
+}
+
+.right .sticker {
+  right: var(--sticker-x);
+}

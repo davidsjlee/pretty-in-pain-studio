@@ -1,8 +1,9 @@
 import { biography } from "@/content/biography";
+import { siteTitle } from "@/lib/arcade/site";
 import styles from "./biography.module.css";
 
 export const metadata = {
-  title: "Biography | Pretty in Pain Studio",
+  title: `Biography | ${siteTitle}`,
 };
 
 export default function BiographyPage() {
