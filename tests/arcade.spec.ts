@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { marqueeTitle } from "../src/lib/arcade/site";
 
 test.describe("Arcade site", () => {
   test("home shows game placeholder", async ({ page }) => {
@@ -33,6 +34,42 @@ test.describe("Arcade site", () => {
     await expect(
       page.getByRole("heading", { name: "Schedule", level: 1 }),
     ).toBeVisible();
+  });
+
+  test("marquee shows the arcade title on home and biography", async ({ page }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("banner").getByText(marqueeTitle),
+    ).toBeVisible();
+
+    await page.goto("/biography");
+    await expect(
+      page.getByRole("banner").getByText(marqueeTitle),
+    ).toBeVisible();
+  });
+
+  test("marquee stays inside the viewport on phone and desktop", async ({
+    page,
+  }) => {
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      const box = await page.getByRole("banner").boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(size.height);
+    }
+  });
+
+  test("footer keeps a single joystick", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("button", { name: "Joystick" })).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Left joystick" })).toHaveCount(
+      0,
+    );
   });
 
   test("home button returns home", async ({ page }) => {

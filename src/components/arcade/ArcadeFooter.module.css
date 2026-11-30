@@ -1,24 +1,23 @@
 .footer {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(-1 * var(--arcade-bevel-y));
+  left: calc(-1 * var(--arcade-bevel-x));
+  right: calc(-1 * var(--arcade-bevel-x));
+  bottom: calc(-1 * var(--arcade-bevel-bottom));
+  box-sizing: content-box;
+  height: var(--arcade-bevel-bottom);
+  padding-top: calc(var(--arcade-joystick-lift) + 0.25rem);
+  z-index: 2;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: safe center;
-  overflow-x: auto;
+  overflow: visible;
   pointer-events: auto;
-  scrollbar-width: none;
-}
-
-.footer::-webkit-scrollbar {
-  display: none;
 }
 
 .shelf {
   display: flex;
   flex: 0 0 auto;
-  align-items: flex-end;
+  align-items: center;
   justify-content: safe center;
   width: max-content;
   min-width: 100%;
@@ -26,8 +25,47 @@
 }
 
 .buttons {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--arcade-button-gap);
+  --arcade-diamond-tighten: calc(var(--arcade-button-size) * 0.25);
+  position: relative;
+  width: calc(
+    var(--arcade-button-size) * 2.85 - var(--arcade-diamond-tighten)
+  );
+  height: calc(
+    var(--arcade-button-size) * 1.8 - var(--arcade-diamond-tighten)
+  );
+}
+
+.buttons .north,
+.buttons .south,
+.buttons .west,
+.buttons .east {
+  position: absolute;
+}
+
+.buttons .north,
+.buttons .south {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.buttons .north {
+  top: 0;
+}
+
+.buttons .south {
+  bottom: 0;
+}
+
+.buttons .west,
+.buttons .east {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.buttons .west {
+  left: 0;
+}
+
+.buttons .east {
+  right: 0;
 }

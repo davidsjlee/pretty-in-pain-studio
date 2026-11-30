@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ArcadeCabinet } from "@/components/arcade/ArcadeCabinet";
+import { siteTitle } from "@/lib/arcade/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pretty in Pain Studio",
+  title: siteTitle,
   description: "Personal creative studio — games, art, and more.",
 };
 

@@ -7,8 +7,18 @@
   min-height: 100%;
 }
 
+@media (min-width: 1024px) {
+  .shell {
+    align-self: center;
+    width: 1024px;
+    max-width: 100%;
+  }
+}
+
 .frame {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -16,7 +26,9 @@
   min-height: 0;
   box-sizing: border-box;
   border-style: solid;
-  border-width: var(--arcade-bevel-y) var(--arcade-bevel-x);
-  border-color: var(--arcade-chrome-bevel-top) var(--arcade-chrome);
+  border-width: var(--arcade-bevel-top) var(--arcade-bevel-x)
+    var(--arcade-bevel-bottom);
+  border-color: var(--arcade-chrome-bevel-top) var(--arcade-chrome)
+    var(--arcade-chrome-footer);
   background: var(--arcade-chrome);
 }
