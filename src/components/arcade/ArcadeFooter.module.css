@@ -5,17 +5,24 @@
   bottom: calc(-1 * var(--arcade-bevel-y));
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  overflow: visible;
-  pointer-events: none;
+  justify-content: safe center;
+  overflow-x: auto;
+  pointer-events: auto;
+  scrollbar-width: none;
+}
+
+.footer::-webkit-scrollbar {
+  display: none;
 }
 
 .shelf {
   display: flex;
+  flex: 0 0 auto;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: safe center;
+  width: max-content;
+  min-width: 100%;
   gap: var(--arcade-control-gap);
-  pointer-events: auto;
 }
 
 .buttons {

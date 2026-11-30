@@ -16,27 +16,29 @@
   --arcade-chrome-light: #ffd4f0;
   --arcade-chrome-dark: #d889ad;
   --arcade-chrome-bevel-top: #e892b8;
-  --arcade-bevel-x: clamp(2.5rem, 15vw, 5.5rem);
-  --arcade-bevel-y: clamp(2rem, 11vh, 5rem);
-  --arcade-control-gap: 2.5rem;
-  --arcade-button-gap: 0.5rem;
-  --arcade-button-size: 4.25rem;
-  --arcade-joystick-size: 5.5rem;
+  --arcade-bevel-x: clamp(0.5rem, 4.5vw, 3.75rem);
+  --arcade-bevel-y: clamp(0.5rem, 3.5vw, 3rem);
+  --arcade-control-gap: 0.5rem;
+  --arcade-button-gap: 0.375rem;
+  --arcade-button-size: 2.75rem;
+  --arcade-joystick-size: 3.575rem;
   --arcade-control-label-size: 0.5625rem;
 }
 
 @media (min-width: 768px) {
   :root {
-    --arcade-button-size: 5rem;
-    --arcade-joystick-size: 6.5rem;
+    --arcade-control-gap: 1.25rem;
+    --arcade-button-gap: 0.4rem;
+    --arcade-button-size: 3.5rem;
+    --arcade-joystick-size: 4.5rem;
     --arcade-control-label-size: 0.625rem;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --arcade-bevel-x: clamp(2.25rem, 6vw, 3.75rem);
-    --arcade-bevel-y: clamp(1.875rem, 4.5vw, 3rem);
+    --arcade-control-gap: 2.5rem;
+    --arcade-button-gap: 0.5rem;
     --arcade-button-size: 5.25rem;
     --arcade-joystick-size: 7rem;
     --arcade-control-label-size: 0.625rem;
