@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Unity's WebGL player. Generated, and replaced by the game repo's build.
+    "public/game/**",
   ]),
 ]);
 

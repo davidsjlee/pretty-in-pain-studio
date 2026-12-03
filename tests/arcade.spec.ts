@@ -70,7 +70,7 @@ test.describe("Arcade site", () => {
 
   test("footer keeps a single joystick", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Joystick" })).toHaveCount(1);
+    await expect(page.getByRole("slider", { name: "Joystick" })).toHaveCount(1);
     await expect(page.getByRole("button", { name: "Left joystick" })).toHaveCount(
       0,
     );
