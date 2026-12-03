@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { unityBuild } from "@/lib/unity/config";
+import { attachMoveDirection } from "@/lib/unity/input";
 import type { UnityInstance } from "@/lib/unity/types";
 import styles from "./UnityGame.module.css";
 
@@ -24,6 +25,7 @@ export function UnityGame({ onScoreSaved }: UnityGameProps) {
     if (!canvas) return;
 
     let cancelled = false;
+    let detachMove = () => {};
 
     window.onUnityGameOver = async (score: number) => {
       const response = await fetch("/api/scores", {
@@ -58,6 +60,10 @@ export function UnityGame({ onScoreSaved }: UnityGameProps) {
             return;
           }
           unityRef.current = instance;
+          detachMove = attachMoveDirection((direction) => {
+            instance.SendMessage("Player", "SetMoveDirection", direction);
+          });
+          canvas.focus({ preventScroll: true });
         })
         .catch(() => {
           if (!cancelled) setFailed(true);
@@ -75,6 +81,14 @@ export function UnityGame({ onScoreSaved }: UnityGameProps) {
       delete window.onUnityGameOver;
       const instance = unityRef.current;
       unityRef.current = null;
+      if (instance) {
+        try {
+          instance.SendMessage("Player", "SetMoveDirection", 0);
+        } catch {
+          // The player is already gone with the instance.
+        }
+      }
+      detachMove();
       if (instance) void instance.Quit();
       script.remove();
     };
