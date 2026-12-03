@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { marqueeTitle } from "../src/lib/arcade/site";
 
 async function expectGameScreen(page: Page) {
   const placeholder = page.getByRole("img", { name: "Game title screen" });
@@ -39,15 +40,15 @@ test.describe("Arcade site", () => {
     ).toBeVisible();
   });
 
-  test("marquee shows the site title on home and biography", async ({ page }) => {
+  test("marquee shows the arcade title on home and biography", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("banner").getByText("Pretty in Pain Studio"),
+      page.getByRole("banner").getByText(marqueeTitle),
     ).toBeVisible();
 
     await page.goto("/biography");
     await expect(
-      page.getByRole("banner").getByText("Pretty in Pain Studio"),
+      page.getByRole("banner").getByText(marqueeTitle),
     ).toBeVisible();
   });
 

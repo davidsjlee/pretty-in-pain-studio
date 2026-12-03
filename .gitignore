@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Local planning notes (not shipped)
+/docs/
+
 # Playwright
 node_modules/
 /test-results/
