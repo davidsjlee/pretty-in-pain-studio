@@ -1,12 +1,16 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { marqueeTitle } from "../src/lib/arcade/site";
 
+async function expectGameScreen(page: Page) {
+  const placeholder = page.getByRole("img", { name: "Game title screen" });
+  const canvas = page.locator("#unity-canvas");
+  await expect(placeholder.or(canvas)).toBeVisible();
+}
+
 test.describe("Arcade site", () => {
-  test("home shows game placeholder", async ({ page }) => {
+  test("home shows the game screen", async ({ page }) => {
     await page.goto("/");
-    await expect(
-      page.getByRole("img", { name: "Game title screen" }),
-    ).toBeVisible();
+    await expectGameScreen(page);
   });
 
   test("footer navigates to biography", async ({ page }) => {
@@ -76,8 +80,6 @@ test.describe("Arcade site", () => {
     await page.goto("/biography");
     await page.getByRole("link", { name: "Home" }).click();
     await expect(page).toHaveURL("/");
-    await expect(
-      page.getByRole("img", { name: "Game title screen" }),
-    ).toBeVisible();
+    await expectGameScreen(page);
   });
 });

@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Local planning notes (not shipped)
+/docs/
+
 # Playwright
 node_modules/
 /test-results/
@@ -47,3 +50,11 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Unity WebGL output is large. spoonie-adventure's Build WebGL workflow
+# force-adds these paths on game/webgl-* branches. Keep the ignore so a
+# normal commit does not pick them up.
+/public/game/Build/*
+!/public/game/Build/.gitkeep
+/public/game/StreamingAssets/*
+!/public/game/StreamingAssets/.gitkeep
